@@ -1,0 +1,150 @@
+generator client {
+  //provider = "prisma-client-js"
+  //output   = "../generated/prisma"
+   provider     = "prisma-client"
+   output       = "../generated/prisma"
+   moduleFormat = "esm"
+   binaryTargets = ["native", "linux-musl-openssl-3.0.x",  "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model tbl_DF_Flexera_All_Inventory {
+  id                  Int     @id(map: "PK_tbl_DF_Flexera_All_Inventory") @default(autoincrement())
+  computerId          Int?
+  assetId             Int?
+  name                String? @db.NVarChar(50)
+  deviceType          String? @db.NVarChar(50)
+  complianceStatus    String? @db.NVarChar(50)
+  manufacturer        String? @db.NVarChar(50)
+  model               String? @db.NVarChar(50)
+  ipAddress           String? @db.NVarChar(Max)
+  serialNumber        String? @db.NVarChar(Max)
+  hostId              String? @db.NVarChar(50)
+  machineId           String? @db.NVarChar(50)
+  ram                 Float?
+  processorType       String? @db.NVarChar(Max)
+  os                  String? @db.NVarChar(Max)
+  macAddresses        String? @db.NVarChar(Max)
+  calculatedUser      String? @db.NVarChar(Max)
+  lastLoggedOnUser    String? @db.NVarChar(Max)
+  assignedTo          String? @db.NVarChar(Max)
+  status              String? @db.NVarChar(50)
+  lastInventoryDate   String? @db.NVarChar(50)
+  lastInventorySource String? @db.NVarChar(50)
+  connectionName      String? @db.NVarChar(50)
+  location            String? @db.NVarChar(50)
+  department          String? @db.NVarChar(50)
+  costCenter          String? @db.NVarChar(50)
+}
+
+model tbl_DF_Flexera_SQL_Report {
+  ApplicationID                                                                     String? @db.NVarChar(50)
+  ApplicationName                                                                   String? @db.NVarChar(50)
+  ApplicationVersion                                                                String? @db.NVarChar(50)
+  Classification                                                                    String? @db.NVarChar(50)
+  Edition                                                                           String? @db.NVarChar(50)
+  NumberOfInstallations                                                             String? @db.NVarChar(50)
+  Publisher                                                                         String? @db.NVarChar(50)
+  R2_bfd577cc81eb08f663b69a18109eada8_ApplicationToInstallation_ApplicationVersion  String? @db.NVarChar(50)
+  R2_bfd577cc81eb08f663b69a18109eada8_ApplicationToInstallation_ComputerName        String? @db.NVarChar(50)
+  R2_bfd577cc81eb08f663b69a18109eada8_ApplicationToInstallation_InstalledSoftwareID String? @db.NVarChar(50)
+  R3_25e9fb8e5e8b8f49192383076433e948_InstallationToComputer_Category               String? @db.NVarChar(50)
+  R3_25e9fb8e5e8b8f49192383076433e948_InstallationToComputer_ComputerID             String? @db.NVarChar(50)
+  R3_25e9fb8e5e8b8f49192383076433e948_InstallationToComputer_ComputerStatus         String? @db.NVarChar(50)
+  R3_25e9fb8e5e8b8f49192383076433e948_InstallationToComputer_ComputerType           String? @db.NVarChar(50)
+  R3_25e9fb8e5e8b8f49192383076433e948_InstallationToComputer_InventorySourceType    String? @db.NVarChar(50)
+  R3_25e9fb8e5e8b8f49192383076433e948_InstallationToComputer_NumberOfCores          String? @db.NVarChar(50)
+  R3_25e9fb8e5e8b8f49192383076433e948_InstallationToComputer_NumberOfProcessors     String? @db.NVarChar(50)
+  R3_25e9fb8e5e8b8f49192383076433e948_InstallationToComputer_OperatingSystem        String? @db.NVarChar(Max)
+  R3_c51dc75b004be6bc274092528eaaa146_InstallationToLicense_Edition                 String? @db.NVarChar(50)
+  R3_c51dc75b004be6bc274092528eaaa146_InstallationToLicense_LicenseType             String? @db.NVarChar(50)
+  R3_c51dc75b004be6bc274092528eaaa146_InstallationToLicense_Name                    String? @db.NVarChar(Max)
+  R3_c51dc75b004be6bc274092528eaaa146_InstallationToLicense_ParentLicenseID         String? @db.NVarChar(50)
+  R3_c51dc75b004be6bc274092528eaaa146_InstallationToLicense_SoftwareLicenseID       String? @db.NVarChar(50)
+  R3_c51dc75b004be6bc274092528eaaa146_InstallationToLicense_Version                 String? @db.NVarChar(50)
+  ID                                                                                Int     @id(map: "PK_tbl_DF_Flexera_SQL_Report") @default(autoincrement())
+}
+
+model tbl_Flexera_SQL_Inventory {
+  ID                   Int       @id(map: "PK__tbl_Flex__3214EC27FB1F6468") @default(autoincrement())
+  computerId           Int
+  name                 String    @db.NVarChar(255)
+  deviceType           String?   @db.NVarChar(100)
+  ipAddress            String?   @db.NVarChar(500)
+  ram                  Int?
+  cores                Int?
+  processors           Int?
+  processorType        String?   @db.NVarChar(255)
+  os                   String?   @db.NVarChar(100)
+  macAddresses         String?   @db.NVarChar(Max)
+  calculatedUser       String?   @db.NVarChar(255)
+  lastLoggedOnUser     String?   @db.NVarChar(255)
+  assignedTo           String?   @db.NVarChar(255)
+  status               String?   @db.NVarChar(100)
+  location             String?   @db.NVarChar(255)
+  Application_BaseName String?   @db.NVarChar(255)
+  ApplicationName      String?   @db.NVarChar(255)
+  Version              String?   @db.NVarChar(50)
+  License_Name         String?   @db.NVarChar(255)
+  License_Type         String?   @db.NVarChar(100)
+  lastInventoryDate    DateTime?
+  lastInventorySource  String?   @db.NVarChar(100)
+  Report_ID            Int?
+  created_at           DateTime? @db.Date
+  it_ot_loc            Int?
+  accessing_users      Int?
+  accessing_devices    Int?
+  uid                  String?   @db.NVarChar(Max)
+  actual_po            String?   @db.NVarChar(50)
+  sa_expiry            String?   @db.NVarChar(Max)
+  ha_status            Boolean?
+  system_application   String?   @db.NVarChar(Max)
+  licensing_status     Boolean?
+  comments             String?   @db.NVarChar(Max)
+  is_current           Boolean
+  collection_date      DateTime  @db.DateTime
+  check_date           DateTime  @db.DateTime
+  changes              String?   @db.NVarChar(Max)
+
+  @@index([computerId, is_current], map: "IX_tbl_Flexera_SQL_Inventory_computerId_is_current")
+}
+
+model tbl_Flexera_SQL_Inventory_old {
+  ID                  Int       @id(map: "PK_tbl_Flexera_Inventory")
+  name                String?   @db.NVarChar(50)
+  deviceType          String?   @db.NVarChar(50)
+  ipAddress           String?   @db.NVarChar(Max)
+  ram                 Float?
+  cores               String?   @db.NVarChar(50)
+  processors          String?   @db.NVarChar(50)
+  processorType       String?   @db.NVarChar(Max)
+  os                  String?   @db.NVarChar(Max)
+  macAddresses        String?   @db.NVarChar(Max)
+  calculatedUser      String?   @db.NVarChar(Max)
+  lastLoggedOnUser    String?   @db.NVarChar(Max)
+  assignedTo          String?   @db.NVarChar(Max)
+  status              String?   @db.NVarChar(50)
+  location            String?   @db.NVarChar(50)
+  ApplicationName     String?   @db.NVarChar(50)
+  Version             String?   @db.NVarChar(50)
+  License_Name        String?   @db.NVarChar(Max)
+  License_Type        String?   @db.NVarChar(50)
+  lastInventoryDate   String?   @db.NVarChar(50)
+  lastInventorySource String?   @db.NVarChar(50)
+  created_at          DateTime? @db.Date
+  it_ot_loc           String?   @db.NChar(10)
+  accessing_users     Int?
+  accessing_devices   Int?
+  uid                 String?   @db.Text
+  actual_po           String?   @db.NVarChar(50)
+  sa_expiry           DateTime? @db.Date
+  ha_status           Boolean?
+  system_application  String?   @db.NVarChar(Max)
+  licensing_status    Boolean?
+  comments            String?   @db.Text
+  history             String?   @db.Text
+}
